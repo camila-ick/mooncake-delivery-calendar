@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2026 中秋物流訂單可異動日期">
+  <title>中秋物流日曆</title>
+  <style>
+    :root {
+      --ink: #243044;
+      --muted: #687386;
+      --line: #e5e8ed;
+      --red: #a43b4a;
+      --red-bg: #fbf0f2;
+      --green: #2f7658;
+      --green-bg: #eef8f3;
+      --closed: #626b79;
+      --closed-bg: #f0f2f4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 22px;
+      background: #f4f6f8;
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    .wrap {
+      max-width: 1050px;
+      margin: auto;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 12px 36px rgba(36, 48, 68, .08);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 26px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 { margin: 0; font-size: 26px; }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+
+    .header-status { display: flex; align-items: center; gap: 9px; }
+
+    .view-only {
+      padding: 7px 11px;
+      border: 1px solid #d8dde5;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .today {
+      flex: none;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: #f1f3f6;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .notice {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 20px 26px;
+      padding: 16px 18px;
+      border-left: 5px solid var(--red);
+      border-radius: 12px;
+      background: var(--red-bg);
+      color: #6f303a;
+    }
+
+    .lock-icon {
+      position: relative;
+      width: 34px;
+      height: 30px;
+      flex: none;
+      margin-top: 7px;
+      border-radius: 7px;
+      background: var(--red);
+    }
+
+    .lock-icon::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      top: -10px;
+      left: 8px;
+      border: 4px solid var(--red);
+      border-bottom: 0;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .notice strong { display: block; margin-bottom: 3px; font-size: 18px; }
+    .notice span { font-size: 13px; line-height: 1.6; }
+
+    .decision-note {
+      margin: 0 26px 20px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fafbfc;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .decision-note strong { color: var(--ink); }
+
+    .calendar-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 5px 26px 14px;
+    }
+
+    .calendar-head h2 { margin: 0; font-size: 21px; }
+
+    .legend { display: flex; gap: 14px; color: var(--muted); font-size: 12px; }
+    .legend span { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .dot.red { background: var(--red); }
+    .dot.green { background: var(--green); }
+    .dot.gray { background: var(--closed); }
+
+    .calendar { padding: 0 26px 26px; }
+    .weekdays, .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+
+    .weekdays {
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      border-radius: 10px 10px 0 0;
+      background: #f7f8fa;
+    }
+
+    .weekdays div { padding: 9px; color: var(--muted); font-size: 12px; font-weight: 700; text-align: center; }
+
+    .days {
+      overflow: hidden;
+      gap: 1px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0 0 10px 10px;
+      background: var(--line);
+    }
+
+    .blank, .day { min-height: 96px; background: white; }
+    .blank { background: #fafbfc; }
+
+    .day {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      padding: 11px;
+    }
+
+    .day.locked { background: var(--red-bg); color: var(--red); }
+    .day.available { background: var(--green-bg); color: var(--green); }
+    .day.closed { background: var(--closed-bg); color: var(--closed); }
+    .number { font-size: 20px; font-weight: 800; }
+    .state { font-size: 12px; font-weight: 800; }
+    .state small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 400; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 26px;
+      border-top: 1px solid var(--line);
+      background: #fafbfc;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 620px) {
+      body { padding: 0; }
+      .wrap { border: 0; border-radius: 0; box-shadow: none; }
+      header, .calendar-head, footer { padding-right: 16px; padding-left: 16px; }
+      h1 { font-size: 21px; }
+      .notice { margin: 16px; }
+      .decision-note { margin: 0 16px 16px; }
+      .calendar-head { align-items: flex-start; flex-direction: column; }
+      .view-only { display: none; }
+      .today { padding: 7px 9px; font-size: 11px; }
+      .calendar { padding-right: 16px; padding-left: 16px; }
+      .blank, .day { min-height: 75px; }
+      .day { padding: 8px 6px; }
+      .number { font-size: 17px; }
+      .state { font-size: 10px; }
+      .state small { display: none; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <h1>中秋物流日曆</h1>
+        <p>供內部即時查詢物流受理狀態</p>
+      </div>
+      <div class="header-status">
+        <span class="view-only">僅供查詢</span>
+        <div class="today" id="today">今天 --/--</div>
+      </div>
+    </header>
+
+    <section class="notice" aria-live="polite">
+      <span class="lock-icon" aria-hidden="true"></span>
+      <div>
+        <strong id="notice-title">正在更新日期…</strong>
+        <span>物流已開始彙整與處理訂單，不接受追加、取消或內容變更。</span>
+      </div>
+    </section>
+
+    <p class="decision-note">
+      <strong>判讀原則：</strong>紅色與灰色日期不受理異動；綠色僅代表尚未鎖定。
+    </p>
+
+    <div class="calendar-head">
+      <h2>9 月 1 日 — 9 月 23 日</h2>
+      <div class="legend" aria-label="圖例">
+        <span><i class="dot red"></i>已鎖定處理</span>
+        <span><i class="dot green"></i>尚未鎖定</span>
+        <span><i class="dot gray"></i>週末不受理</span>
+      </div>
+    </div>
+
+    <section class="calendar" aria-label="2026 年 9 月物流日曆">
+      <div class="weekdays">
+        <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+      </div>
+      <div class="days" id="days"></div>
+    </section>
+
+    <footer>
+      <span>本頁為只讀查詢看板，無法直接操作訂單。每日 17:00（台北時間）更新鎖定狀態；鎖定期為 5 個工作天，週末不計且固定不受理。</span>
+    </footer>
+  </main>
+
+  <script>
+    // 若規則改變，只要調整這裡即可。
+    const settings = {
+      year: 2026,
+      month: 9,
+      startDay: 1,
+      endDay: 23,
+      lockBusinessDays: 5,
+      updateHour: 17
+    };
+
+    function taipeiNow() {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Taipei',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', hourCycle: 'h23'
+      }).formatToParts(new Date());
+      const get = type => parts.find(part => part.type === type).value;
+      return {
+        date: `${get('year')}-${get('month')}-${get('day')}`,
+        hour: Number(get('hour'))
+      };
+    }
+
+    function addCalendarDays(iso, amount) {
+      const [year, month, day] = iso.split('-').map(Number);
+      return new Date(Date.UTC(year, month - 1, day + amount)).toISOString().slice(0, 10);
+    }
+
+    function addBusinessDays(iso, amount) {
+      const [year, month, day] = iso.split('-').map(Number);
+      const date = new Date(Date.UTC(year, month - 1, day));
+      let counted = 0;
+
+      while (counted < amount) {
+        date.setUTCDate(date.getUTCDate() + 1);
+        const weekday = date.getUTCDay();
+        if (weekday !== 0 && weekday !== 6) counted++;
+      }
+
+      return date.toISOString().slice(0, 10);
+    }
+
+    function shortDate(iso) {
+      const [, month, day] = iso.split('-').map(Number);
+      return `${month}/${day}`;
+    }
+
+    function render() {
+      const now = taipeiNow();
+      const today = now.date;
+      const lockBaseDate = now.hour >= settings.updateHour ? addCalendarDays(today, 1) : today;
+      const lockedThrough = addBusinessDays(lockBaseDate, settings.lockBusinessDays);
+      const days = document.getElementById('days');
+      const locked = [];
+      days.innerHTML = '';
+
+      const firstWeekday = new Date(Date.UTC(settings.year, settings.month - 1, settings.startDay)).getUTCDay();
+      for (let i = 0; i < firstWeekday; i++) {
+        days.insertAdjacentHTML('beforeend', '<div class="blank" aria-hidden="true"></div>');
+      }
+
+      for (let day = settings.startDay; day <= settings.endDay; day++) {
+        const iso = `${settings.year}-${String(settings.month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const weekday = new Date(Date.UTC(settings.year, settings.month - 1, day)).getUTCDay();
+        const isWeekend = weekday === 0 || weekday === 6;
+        const isLocked = !isWeekend && iso <= lockedThrough;
+        const status = isWeekend ? 'closed' : (isLocked ? 'locked' : 'available');
+
+        if (status === 'locked') locked.push(iso);
+
+        days.insertAdjacentHTML('beforeend', `
+          <div class="day ${status}"
+               aria-label="9 月 ${day} 日，${status === 'closed' ? '週末物流休息，不受理出貨需求' : status === 'locked' ? '物流處理中，不受理訂單異動' : '尚未鎖定'}">
+            <span class="number">${day}</span>
+            <span class="state">
+              ${status === 'closed' ? '— 週末休息' : status === 'locked' ? '🔒 物流處理中' : '○ 尚未鎖定'}
+              ${status === 'available' ? '' : `<small>${status === 'closed' ? '物流不受理' : '不受理異動'}</small>`}
+            </span>
+          </div>`);
+      }
+
+      document.getElementById('today').textContent = `今天 ${shortDate(today)}｜17:00 更新`;
+      document.getElementById('notice-title').textContent = locked.length
+        ? `${shortDate(locked[0])} — ${shortDate(locked[locked.length - 1])} 物流已鎖定處理`
+        : '目前尚無物流鎖定日期';
+    }
+
+    render();
+    setInterval(render, 60000);
+  </script>
+</body>
+</html>
