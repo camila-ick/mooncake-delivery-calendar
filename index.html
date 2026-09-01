@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="2026 中秋物流訂單可異動日期">
-  <title>中秋物流日曆</title>
+  <meta name="description" content="2026 中秋物流配送與自取鎖定日期">
+  <title>中秋訂單鎖定日曆</title>
   <style>
     :root {
       --ink: #243044;
@@ -12,6 +12,8 @@
       --line: #e5e8ed;
       --red: #a43b4a;
       --red-bg: #fbf0f2;
+      --blue: #315f8f;
+      --blue-bg: #edf4fc;
       --green: #2f7658;
       --green-bg: #eef8f3;
       --closed: #626b79;
@@ -70,42 +72,24 @@
       font-weight: 700;
     }
 
-    .notice {
-      display: flex;
-      align-items: center;
-      gap: 14px;
+    .notices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
       margin: 20px 26px;
-      padding: 16px 18px;
-      border-left: 5px solid var(--red);
+    }
+
+    .notice {
+      padding: 15px 17px;
+      border-left: 5px solid;
       border-radius: 12px;
-      background: var(--red-bg);
-      color: #6f303a;
     }
 
-    .lock-icon {
-      position: relative;
-      width: 34px;
-      height: 30px;
-      flex: none;
-      margin-top: 7px;
-      border-radius: 7px;
-      background: var(--red);
-    }
-
-    .lock-icon::before {
-      content: "";
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      top: -10px;
-      left: 8px;
-      border: 4px solid var(--red);
-      border-bottom: 0;
-      border-radius: 12px 12px 0 0;
-    }
-
-    .notice strong { display: block; margin-bottom: 3px; font-size: 18px; }
-    .notice span { font-size: 13px; line-height: 1.6; }
+    .notice.delivery { border-color: var(--red); background: var(--red-bg); color: #6f303a; }
+    .notice.pickup { border-color: var(--blue); background: var(--blue-bg); color: #244e78; }
+    .notice-label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 800; }
+    .notice strong { display: block; margin-bottom: 3px; font-size: 17px; }
+    .notice span:last-child { font-size: 12px; line-height: 1.6; }
 
     .decision-note {
       margin: 0 26px 20px;
@@ -134,6 +118,7 @@
     .legend span { display: flex; align-items: center; gap: 5px; }
     .dot { width: 9px; height: 9px; border-radius: 50%; }
     .dot.red { background: var(--red); }
+    .dot.blue { background: var(--blue); }
     .dot.green { background: var(--green); }
     .dot.gray { background: var(--closed); }
 
@@ -158,23 +143,46 @@
       background: var(--line);
     }
 
-    .blank, .day { min-height: 96px; background: white; }
+    .blank, .day { min-height: 125px; background: white; }
     .blank { background: #fafbfc; }
 
     .day {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 12px;
       min-width: 0;
       padding: 11px;
     }
 
-    .day.locked { background: var(--red-bg); color: var(--red); }
-    .day.available { background: var(--green-bg); color: var(--green); }
-    .day.closed { background: var(--closed-bg); color: var(--closed); }
     .number { font-size: 20px; font-weight: 800; }
-    .state { font-size: 12px; font-weight: 800; }
-    .state small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 400; }
+
+    .mode-status { display: grid; gap: 6px; }
+
+    .status-line {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      padding: 6px 7px;
+      border-radius: 7px;
+      font-size: 10px;
+      line-height: 1.25;
+    }
+
+    .status-line span {
+      padding: 2px 5px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .status-line b { min-width: 0; font-weight: 800; }
+    .status-line.delivery.locked { background: var(--red-bg); color: var(--red); }
+    .status-line.pickup.locked { background: var(--blue-bg); color: var(--blue); }
+    .status-line.available { background: var(--green-bg); color: var(--green); }
+    .status-line.closed { background: var(--closed-bg); color: var(--closed); }
 
     footer {
       display: flex;
@@ -193,17 +201,17 @@
       .wrap { border: 0; border-radius: 0; box-shadow: none; }
       header, .calendar-head, footer { padding-right: 16px; padding-left: 16px; }
       h1 { font-size: 21px; }
-      .notice { margin: 16px; }
+      .notices { grid-template-columns: 1fr; margin: 16px; }
       .decision-note { margin: 0 16px 16px; }
       .calendar-head { align-items: flex-start; flex-direction: column; }
       .view-only { display: none; }
       .today { padding: 7px 9px; font-size: 11px; }
       .calendar { padding-right: 16px; padding-left: 16px; }
-      .blank, .day { min-height: 75px; }
+      .blank, .day { min-height: 112px; }
       .day { padding: 8px 6px; }
       .number { font-size: 17px; }
-      .state { font-size: 10px; }
-      .state small { display: none; }
+      .status-line { display: block; padding: 5px; font-size: 9px; }
+      .status-line span { display: block; width: max-content; margin-bottom: 3px; }
       footer { flex-direction: column; }
     }
   </style>
@@ -212,8 +220,8 @@
   <main class="wrap">
     <header>
       <div>
-        <h1>中秋物流日曆</h1>
-        <p>供內部即時查詢物流受理狀態</p>
+        <h1>中秋訂單鎖定日曆</h1>
+        <p>供內部即時查詢物流配送與自取狀態</p>
       </div>
       <div class="header-status">
         <span class="view-only">僅供查詢</span>
@@ -221,24 +229,30 @@
       </div>
     </header>
 
-    <section class="notice" aria-live="polite">
-      <span class="lock-icon" aria-hidden="true"></span>
-      <div>
-        <strong id="notice-title">正在更新日期…</strong>
-        <span>物流已開始彙整與處理訂單，不接受追加、取消或內容變更。</span>
-      </div>
+    <section class="notices" aria-live="polite">
+      <article class="notice delivery">
+        <span class="notice-label">物流配送</span>
+        <strong id="delivery-notice">正在更新日期…</strong>
+        <span>鎖定期為 5 個工作天；六、日不計且物流不受理。</span>
+      </article>
+      <article class="notice pickup">
+        <span class="notice-label">自取</span>
+        <strong id="pickup-notice">正在更新日期…</strong>
+        <span>鎖定期為 5 個日曆天；六、日均計入。</span>
+      </article>
     </section>
 
     <p class="decision-note">
-      <strong>判讀原則：</strong>紅色與灰色日期不受理異動；綠色僅代表尚未鎖定。
+      <strong>判讀原則：</strong>每個日期分別顯示「配送」與「自取」狀態；標示鎖定即不接受追加、取消或內容變更。綠色僅代表未進入鎖定期，不代表需求一定受理。
     </p>
 
     <div class="calendar-head">
       <h2>9 月 1 日 — 9 月 23 日</h2>
       <div class="legend" aria-label="圖例">
-        <span><i class="dot red"></i>已鎖定處理</span>
-        <span><i class="dot green"></i>尚未鎖定</span>
-        <span><i class="dot gray"></i>週末不受理</span>
+        <span><i class="dot red"></i>配送鎖定</span>
+        <span><i class="dot blue"></i>自取鎖定</span>
+        <span><i class="dot gray"></i>配送週末關閉</span>
+        <span><i class="dot green"></i>未進入鎖定期</span>
       </div>
     </div>
 
@@ -250,7 +264,7 @@
     </section>
 
     <footer>
-      <span>本頁為只讀查詢看板，無法直接操作訂單。每日 17:00（台北時間）更新鎖定狀態；鎖定期為 5 個工作天，週末不計且固定不受理。</span>
+      <span>本頁為只讀查詢看板，無法直接操作訂單。每日 17:00（台北時間）更新；配送鎖定期為 5 個工作天，週末不計且不受理；自取鎖定期為 5 個日曆天，包含六、日。</span>
     </footer>
   </main>
 
@@ -261,7 +275,8 @@
       month: 9,
       startDay: 1,
       endDay: 23,
-      lockBusinessDays: 5,
+      deliveryLockBusinessDays: 5,
+      pickupLockCalendarDays: 5,
       updateHour: 17
     };
 
@@ -306,9 +321,11 @@
       const now = taipeiNow();
       const today = now.date;
       const lockBaseDate = now.hour >= settings.updateHour ? addCalendarDays(today, 1) : today;
-      const lockedThrough = addBusinessDays(lockBaseDate, settings.lockBusinessDays);
+      const deliveryLockedThrough = addBusinessDays(lockBaseDate, settings.deliveryLockBusinessDays);
+      const pickupLockedThrough = addCalendarDays(lockBaseDate, settings.pickupLockCalendarDays);
       const days = document.getElementById('days');
-      const locked = [];
+      const deliveryLocked = [];
+      const pickupLocked = [];
       days.innerHTML = '';
 
       const firstWeekday = new Date(Date.UTC(settings.year, settings.month - 1, settings.startDay)).getUTCDay();
@@ -320,26 +337,34 @@
         const iso = `${settings.year}-${String(settings.month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
         const weekday = new Date(Date.UTC(settings.year, settings.month - 1, day)).getUTCDay();
         const isWeekend = weekday === 0 || weekday === 6;
-        const isLocked = !isWeekend && iso <= lockedThrough;
-        const status = isWeekend ? 'closed' : (isLocked ? 'locked' : 'available');
+        const deliveryStatus = isWeekend ? 'closed' : (iso <= deliveryLockedThrough ? 'locked' : 'available');
+        const pickupStatus = iso <= pickupLockedThrough ? 'locked' : 'available';
 
-        if (status === 'locked') locked.push(iso);
+        if (deliveryStatus === 'locked') deliveryLocked.push(iso);
+        if (pickupStatus === 'locked') pickupLocked.push(iso);
 
         days.insertAdjacentHTML('beforeend', `
-          <div class="day ${status}"
-               aria-label="9 月 ${day} 日，${status === 'closed' ? '週末物流休息，不受理出貨需求' : status === 'locked' ? '物流處理中，不受理訂單異動' : '尚未鎖定'}">
+          <div class="day"
+               aria-label="9 月 ${day} 日；配送${deliveryStatus === 'closed' ? '週末不受理' : deliveryStatus === 'locked' ? '物流處理中' : '未進入鎖定期'}；自取${pickupStatus === 'locked' ? '已鎖定' : '未進入鎖定期'}">
             <span class="number">${day}</span>
-            <span class="state">
-              ${status === 'closed' ? '— 週末休息' : status === 'locked' ? '🔒 物流處理中' : '○ 尚未鎖定'}
-              ${status === 'available' ? '' : `<small>${status === 'closed' ? '物流不受理' : '不受理異動'}</small>`}
-            </span>
+            <div class="mode-status">
+              <div class="status-line delivery ${deliveryStatus}">
+                <span>配送</span><b>${deliveryStatus === 'closed' ? '週末不受理' : deliveryStatus === 'locked' ? '物流處理中' : '未進入鎖定期'}</b>
+              </div>
+              <div class="status-line pickup ${pickupStatus}">
+                <span>自取</span><b>${pickupStatus === 'locked' ? '已鎖定' : '未進入鎖定期'}</b>
+              </div>
+            </div>
           </div>`);
       }
 
       document.getElementById('today').textContent = `今天 ${shortDate(today)}｜17:00 更新`;
-      document.getElementById('notice-title').textContent = locked.length
-        ? `${shortDate(locked[0])} — ${shortDate(locked[locked.length - 1])} 物流已鎖定處理`
-        : '目前尚無物流鎖定日期';
+      document.getElementById('delivery-notice').textContent = deliveryLocked.length
+        ? `配送鎖定至 ${shortDate(deliveryLocked[deliveryLocked.length - 1])}`
+        : '目前尚無配送鎖定日期';
+      document.getElementById('pickup-notice').textContent = pickupLocked.length
+        ? `自取鎖定至 ${shortDate(pickupLocked[pickupLocked.length - 1])}`
+        : '目前尚無自取鎖定日期';
     }
 
     render();
@@ -347,3 +372,4 @@
   </script>
 </body>
 </html>
+
