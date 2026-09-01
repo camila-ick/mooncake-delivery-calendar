@@ -24,14 +24,14 @@
 
     body {
       margin: 0;
-      padding: 22px;
+      padding: 14px;
       background: #f4f6f8;
       color: var(--ink);
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
     }
 
     .wrap {
-      max-width: 1050px;
+      max-width: 1180px;
       margin: auto;
       overflow: hidden;
       border: 1px solid var(--line);
@@ -45,12 +45,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 22px 26px;
+      padding: 18px 26px;
       border-bottom: 1px solid var(--line);
     }
 
-    h1 { margin: 0; font-size: 26px; }
-    header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    h1 { margin: 0; font-size: 29px; }
+    header p { margin: 5px 0 0; color: var(--muted); font-size: 15px; }
 
     .header-status { display: flex; align-items: center; gap: 9px; }
 
@@ -59,7 +59,7 @@
       border: 1px solid #d8dde5;
       border-radius: 999px;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 700;
     }
 
@@ -68,7 +68,7 @@
       padding: 8px 13px;
       border-radius: 999px;
       background: #f1f3f6;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
     }
 
@@ -76,7 +76,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin: 20px 26px;
+      margin: 16px 26px;
     }
 
     .notice {
@@ -87,18 +87,18 @@
 
     .notice.delivery { border-color: var(--red); background: var(--red-bg); color: #6f303a; }
     .notice.pickup { border-color: var(--blue); background: var(--blue-bg); color: #244e78; }
-    .notice-label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 800; }
-    .notice strong { display: block; margin-bottom: 3px; font-size: 17px; }
-    .notice span:last-child { font-size: 12px; line-height: 1.6; }
+    .notice-label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 800; }
+    .notice strong { display: block; margin-bottom: 4px; font-size: 21px; }
+    .notice span:last-child { font-size: 14px; line-height: 1.6; }
 
     .decision-note {
-      margin: 0 26px 20px;
+      margin: 0 26px 16px;
       padding: 12px 14px;
       border: 1px solid var(--line);
       border-radius: 10px;
       background: #fafbfc;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 14px;
       line-height: 1.6;
     }
 
@@ -109,12 +109,12 @@
       align-items: end;
       justify-content: space-between;
       gap: 16px;
-      padding: 5px 26px 14px;
+      padding: 3px 26px 10px;
     }
 
-    .calendar-head h2 { margin: 0; font-size: 21px; }
+    .calendar-head h2 { margin: 0; font-size: 23px; }
 
-    .legend { display: flex; gap: 14px; color: var(--muted); font-size: 12px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px 16px; color: var(--muted); font-size: 13px; }
     .legend span { display: flex; align-items: center; gap: 5px; }
     .dot { width: 9px; height: 9px; border-radius: 50%; }
     .dot.red { background: var(--red); }
@@ -122,7 +122,7 @@
     .dot.green { background: var(--green); }
     .dot.gray { background: var(--closed); }
 
-    .calendar { padding: 0 26px 26px; }
+    .calendar { padding: 0 26px 18px; }
     .weekdays, .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 
     .weekdays {
@@ -132,7 +132,7 @@
       background: #f7f8fa;
     }
 
-    .weekdays div { padding: 9px; color: var(--muted); font-size: 12px; font-weight: 700; text-align: center; }
+    .weekdays div { padding: 10px; color: var(--muted); font-size: 14px; font-weight: 700; text-align: center; }
 
     .days {
       overflow: hidden;
@@ -143,20 +143,20 @@
       background: var(--line);
     }
 
-    .blank, .day { min-height: 125px; background: white; }
+    .blank, .day { min-height: 124px; background: white; }
     .blank { background: #fafbfc; }
 
     .day {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
       min-width: 0;
-      padding: 11px;
+      padding: 8px 10px;
     }
 
-    .number { font-size: 20px; font-weight: 800; }
+    .number { font-size: 24px; font-weight: 800; }
 
-    .mode-status { display: grid; gap: 6px; }
+    .mode-status { display: grid; gap: 5px; }
 
     .status-line {
       display: grid;
@@ -164,9 +164,9 @@
       align-items: center;
       gap: 6px;
       min-width: 0;
-      padding: 6px 7px;
+      padding: 7px 8px;
       border-radius: 7px;
-      font-size: 10px;
+      font-size: 12px;
       line-height: 1.25;
     }
 
@@ -174,7 +174,7 @@
       padding: 2px 5px;
       border: 1px solid currentColor;
       border-radius: 999px;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 800;
     }
 
@@ -188,11 +188,11 @@
       display: flex;
       justify-content: space-between;
       gap: 16px;
-      padding: 15px 26px;
+      padding: 12px 26px;
       border-top: 1px solid var(--line);
       background: #fafbfc;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 14px;
       line-height: 1.6;
     }
 
@@ -207,10 +207,10 @@
       .view-only { display: none; }
       .today { padding: 7px 9px; font-size: 11px; }
       .calendar { padding-right: 16px; padding-left: 16px; }
-      .blank, .day { min-height: 112px; }
+      .blank, .day { min-height: 128px; }
       .day { padding: 8px 6px; }
-      .number { font-size: 17px; }
-      .status-line { display: block; padding: 5px; font-size: 9px; }
+      .number { font-size: 19px; }
+      .status-line { display: block; padding: 6px 5px; font-size: 10px; }
       .status-line span { display: block; width: max-content; margin-bottom: 3px; }
       footer { flex-direction: column; }
     }
